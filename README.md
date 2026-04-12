@@ -1,5 +1,7 @@
 # Lab 05 Backend - ARSW
 
+Autor: Daniel Patiño Mejia
+
 Este repositorio contiene el backend del laboratorio 5 de ARSW. La meta del laboratorio era construir un tablero colaborativo en el que varias personas pudieran dibujar sobre una misma superficie compartida, cada una con un color diferente, y con la posibilidad de limpiar el tablero para todos.
 
 En este proyecto el backend se resolvió con Java y Spring Boot. La aplicación expone una API REST simple que mantiene el estado del tablero en memoria y permite que el frontend sincronice los trazos periódicamente.
@@ -18,7 +20,7 @@ No se usó base de datos porque el laboratorio no lo exige. El estado vive en me
 
 ## Decisiones tomadas
 
-Para este laboratorio elegí una solución pragmática. En lugar de usar WebSockets, el frontend consulta el estado del tablero cada cierto intervalo. Esto mantiene la aplicación simple, fácil de explicar y suficiente para demostrar colaboración en tiempo real a nivel de laboratorio.
+Para este laboratorio en lugar de usar WebSockets, el frontend consulta el estado del tablero cada cierto intervalo. Esto mantiene la aplicación simple y suficiente para demostrar colaboración en tiempo real a nivel de laboratorio.
 
 La información principal que guarda el servidor es:
 
@@ -117,18 +119,14 @@ La segunda es probar la API directamente con Postman o `curl`:
 
 El trabajo se abordó en este orden:
 
-1. leer el PDF del laboratorio y extraer los requisitos reales
-2. definir una arquitectura simple con frontend y backend separados
-3. crear el proyecto Spring Boot desde cero
-4. modelar sesiones, puntos y estado del tablero
-5. exponer endpoints REST para unir usuario, dibujar, consultar y borrar
-6. habilitar CORS para que el frontend en React pudiera consumir la API
-7. compilar y verificar el proyecto con Maven
+1. definir una arquitectura simple con frontend y backend separados
+2. crear el proyecto Spring Boot desde cero
+3. modelar sesiones, puntos y estado del tablero
+4. exponer endpoints REST para unir usuario, dibujar, consultar y borrar
+5. habilitar CORS para que el frontend en React pudiera consumir la API
+6. compilar y verificar el proyecto con Maven
 
 ## Limitaciones actuales
 
 - el estado se pierde cuando el servidor se reinicia
 - no hay autenticación ni persistencia
-- la sincronización se hace por sondeo periódico, no por WebSockets
-
-Para el alcance del laboratorio esto es suficiente y mantiene la solución clara.
